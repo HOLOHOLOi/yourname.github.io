@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>加入我们 - 未来已来</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* 动画定义 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-slide-up {
+            animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 5s ease infinite;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .job-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .job-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .bg-gradient-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .benefit-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .hidden-init {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tag {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 进度条 -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- 背景效果 -->
+    <div class="bg-gradient-mesh"></div>
+    <div class="noise"></div>
+
+    <!-- 第一屏：Hero -->
+    <section class="section" id="hero">
+        <div class="text-center max-w-4xl mx-auto px-4">
+            <div class="hidden-init" data-animate>
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6 tag text-blue-300">
+                    2024 春季招聘
+                </span>
+            </div>
+            
+            <h1 class="hidden-init text-5xl md:text-7xl font-bold mb-6 leading-tight" data-animate>
+                与<span class="gradient-text">未来</span>同行<br>
+                定义下一个可能
+            </h1>
+            
+            <p class="hidden-init text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed" data-animate>
+                我们正在寻找敢于突破边界、追求卓越的伙伴。<br>
+                加入创新科技，一起构建改变世界的数字体验。
+            </p>
+            
+            <div class="hidden-init flex flex-col sm:flex-row gap-4 justify-center" data-animate>
+                <button onclick="scrollToSection('positions')" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg flex items-center justify-center gap-2 group">
+                    查看职位
+                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </button>
+                <button onclick="scrollToSection('culture')" class="px-8 py-4 rounded-full font-semibold text-lg border border-white/20 hover:bg-white/5 transition-all">
+                    了解文化
+                </button>
+            </div>
+
+            <div class="hidden-init mt-20 grid grid-cols-3 gap-8 max-w-2xl mx-auto" data-animate>
+                <div class="text-center">
+                    <div class="text-3xl font-bold gradient-text mb-1">50+</div>
+                    <div class="text-sm text-gray-500">开放职位</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold gradient-text mb-1">15天</div>
+                    <div class="text-sm text-gray-500">超快反馈</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold gradient-text mb-1">100%</div>
+                    <div class="text-sm text-gray-500">远程友好</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 第二屏：公司文化 -->
+    <section class="section" id="culture">
+        <div class="max-w-6xl mx-auto w-full px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="hidden-init" data-animate>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        不只是工作<br>
+                        <span class="gradient-text">更是旅程</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        我们相信，最好的创意来自于自由的灵魂。在这里，没有繁琐的层级，只有平等的对话和思想的碰撞。
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">极速成长</h3>
+                                <p class="text-gray-500">mentor 一对一指导，每年￥20,000 学习基金</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">弹性工作</h3>
+                                <p class="text-gray-500">不打卡、不限地点，结果导向的灵活办公</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500/20 to-red-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">全面关怀</h3>
+                                <p class="text-gray-500">六险一金、年度体检、心理咨询服务</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden-init relative" data-animate>
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl blur-3xl opacity-20 animate-pulse"></div>
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="benefit-card bg-white/5 rounded-2xl p-6 text-center hover:bg-white/10 transition-all cursor-pointer">
+                                <div class="benefit-icon text-4xl mb-3">🏖️</div>
+                                <div class="font-semibold">无限假期</div>
+                                <div class="text-sm text-gray-500 mt-1">自主安排</div>
+                            </div>
+                            <div class="benefit-card bg-white/5 rounded-2xl p-6 text-center hover:bg-white/10 transition-all cursor-pointer">
+                                <div class="benefit-icon text-4xl mb-3">💻</div>
+                                <div class="font-semibold">顶配装备</div>
+                                <div class="text-sm text-gray-500 mt-1">M3 Max + 4K屏</div>
+                            </div>
+                            <div class="benefit-card bg-white/5 rounded-2xl p-6 text-center hover:bg-white/10 transition-all cursor-pointer">
+                                <div class="benefit-icon text-4xl mb-3">🍱</div>
+                                <div class="font-semibold">免费三餐</div>
+                                <div class="text-sm text-gray-500 mt-1">米其林合作</div>
+                            </div>
+                            <div class="benefit-card bg-white/5 rounded-2xl p-6 text-center hover:bg-white/10 transition-all cursor-pointer">
+                                <div class="benefit-icon text-4xl mb-3">🚀</div>
+                                <div class="font-semibold">期权激励</div>
+                                <div class="text-sm text-gray-500 mt-1">全员持股</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三屏：职位列表 -->
+    <section class="section" id="positions">
+        <div class="max-w-5xl mx-auto w-full px-4">
+            <div class="text-center mb-16 hidden-init" data-animate>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">开放<span class="gradient-text">职位</span></h2>
+                <p class="text-gray-400">寻找与你技能匹配的完美角色</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- 职位卡片 1 -->
+                <div class="job-card glass-card rounded-2xl p-6 md:p-8 hidden-init cursor-pointer" data-animate onclick="openJobModal('frontend')">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="text-xl font-bold">高级前端工程师</h3>
+                                <span class="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-400 border border-green-500/30">热招</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">负责核心产品的前端架构设计与性能优化，推动技术创新</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">React</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">TypeScript</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">WebGL</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">5年+经验</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6 text-gray-400 text-sm">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                远程/北京
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                35-60K
+                            </div>
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 职位卡片 2 -->
+                <div class="job-card glass-card rounded-2xl p-6 md:p-8 hidden-init cursor-pointer" data-animate onclick="openJobModal('product')">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="text-xl font-bold">产品经理</h3>
+                                <span class="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400 border border-blue-500/30">急招</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">主导AI产品线规划，从0到1构建下一代智能工具</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">AI产品</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">B端</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">数据驱动</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">3年+经验</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6 text-gray-400 text-sm">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                </svg>
+                                远程/上海
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                30-50K
+                            </div>
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 职位卡片 3 -->
+                <div class="job-card glass-card rounded-2xl p-6 md:p-8 hidden-init cursor-pointer" data-animate onclick="openJobModal('design')">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="text-xl font-bold">UI/UX 设计师</h3>
+                            </div>
+                            <p class="text-gray-400 mb-4">打造极致的用户体验，建立设计系统规范</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">Figma</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">动效设计</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">设计系统</span>
+                                <span class="px-3 py-1 rounded-full text-sm bg-white/5 text-gray-300">3年+经验</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6 text-gray-400 text-sm">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                </svg>
+                                远程/深圳
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                25-45K
+                            </div>
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center hidden-init" data-animate>
+                <p class="text-gray-500 mb-4">没有找到合适的职位？</p>
+                <button class="text-blue-400 hover:text-blue-300 font-medium flex items-center gap-2 mx-auto transition-colors">
+                    发送简历至 talent@company.com
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四屏：CTA -->
+    <section class="section" id="contact">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <div class="hidden-init" data-animate>
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                    准备好<span class="gradient-text">改变</span>了吗？
+                </h2>
+                <p class="text-xl text-gray-400 mb-10">
+                    每一个伟大的产品，都始于一次勇敢的尝试
+                </p>
+                
+                <div class="glass-card rounded-3xl p-8 md:p-12 max-w-2xl mx-auto">
+                    <form class="space-y-4 text-left" onsubmit="event.preventDefault(); alert('简历投递功能演示');">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-400">姓名</label>
+                                <input type="text" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors" placeholder="你的名字">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-400">邮箱</label>
+                                <input type="email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors" placeholder="example@email.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-400">应聘职位</label>
+                            <select class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors text-gray-300">
+                                <option>高级前端工程师</option>
+                                <option>产品经理</option>
+                                <option>UI/UX 设计师</option>
+                                <option>其他</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-gray-400">自我介绍</label>
+                            <textarea rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors resize-none" placeholder="简单介绍你的经历和优势..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl font-semibold text-lg mt-4">
+                            立即投递
+                        </button>
+                    </form>
+                </div>
+
+                <div class="mt-16 flex justify-center gap-6 text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">关于我们</a>
+                    <a href="#" class="hover:text-white transition-colors">团队博客</a>
+                    <a href="#" class="hover:text-white transition-colors">联系方式</a>
+                    <a href="#" class="hover:text-white transition-colors">隐私政策</a>
+                </div>
+                
+                <div class="mt-8 text-sm text-gray-600">
+                    © 2024 Innovation Tech. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 职位详情模态框 -->
+    <div class="modal" id="jobModal" onclick="closeJobModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2" id="modalTitle">职位详情</h3>
+                        <div class="flex gap-4 text-sm text-gray-400">
+                            <span class="flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                </svg>
+                                远程办公
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                弹性时间
+                            </span>
+                        </div>
+                    </div>
+                    <button onclick="closeJobModal()" class="text-gray-500 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="space-y-6 text-gray-300" id="modalContent">
+                    <!-- 动态内容 -->
+                </div>
+
+                <button onclick="scrollToSection('contact'); closeJobModal();" class="w-full btn-primary py-4 rounded-xl font-semibold mt-8">
+                    申请该职位
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 滚动动画观察器
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 进度条
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // 平滑滚动
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 职位详情数据
+        const jobDetails = {
+            frontend: {
+                title: '高级前端工程师',
+                content: `
+                    <div>
+                        <h4 class="font-semibold text-white mb-2">岗位职责</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li>负责公司核心产品的前端架构设计与开发</li>
+                            <li>优化前端性能，提升用户体验</li>
+                            <li>推动前端工程化建设，完善开发流程</li>
+                            <li>指导初中级工程师，进行代码审查</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-2">任职要求</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li>5年以上前端开发经验，精通 React/Vue 生态</li>
+                            <li>深入理解浏览器原理、网络协议、性能优化</li>
+                            <li>有大型复杂应用架构经验，熟悉微前端</li>
+                            <li>对新技术敏感，有 WebGL/Canvas 经验优先</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400">React</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400">TypeScript</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400">Next.js</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400">WebGL</span>
+                    </div>
+                `
+            },
+            product: {
+                title: '产品经理',
+                content: `
+                    <div>
+                        <h4 class="font-semibold text-white mb-2">岗位职责</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li>负责 AI 工具类产品的规划与落地</li>
+                            <li>深入理解用户需求，撰写 PRD 文档</li>
+                            <li>协调设计、研发、运营资源，推进项目</li>
+                            <li>通过数据分析持续优化产品体验</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-2">任职要求</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li>3年以上 B 端产品经验，有 AI 产品背景优先</li>
+                            <li>逻辑清晰，具备优秀的需求分析能力</li>
+                            <li>熟悉敏捷开发流程，有技术背景加分</li>
+                            <li>对 AI 行业有深刻理解和热情</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="px-3 py-1 rounded-full text-xs bg-purple-500/20 text-purple-400">AI产品</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-purple-500/20 text-purple-400">B端</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-purple-500/20 text-purple-400">数据分析</span>
+                    </div>
+                `
+            },
+            design: {
+                title: 'UI/UX 设计师',
+                content: `
+                    <div>
+                        <h4 class="font-semibold text-white mb-2">岗位职责</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li>负责产品界面设计与用户体验优化</li>
+                            <li>建立并维护设计系统（Design System）</li>
+                            <li>制作高保真原型与交互动效</li>
+                            <li>参与用户研究，输出设计解决方案</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-2">任职要求</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li>3年以上 UI/UX 设计经验，有完整项目案例</li>
+                            <li>精通 Figma、Sketch 等设计工具</li>
+                            <li>具备优秀的视觉审美与交互设计能力</li>
+                            <li>了解前端技术，能与工程师高效沟通</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="px-3 py-1 rounded-full text-xs bg-pink-500/20 text-pink-400">Figma</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-pink-500/20 text-pink-400">动效设计</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-pink-500/20 text-pink-400">设计系统</span>
+                    </div>
+                `
+            }
+        };
+
+        function openJobModal(type) {
+            const modal = document.getElementById('jobModal');
+            const data = jobDetails[type];
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalContent').innerHTML = data.content;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeJobModal(event) {
+            if (!event || event.target.id === 'jobModal' || event.target.closest('button')) {
+                document.getElementById('jobModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // 触摸滑动优化
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            // 防止模态框背景滚动
+            if (document.getElementById('jobModal').classList.contains('active')) {
+                const modalContent = document.querySelector('.modal-content');
+                if (!modalContent.contains(e.target)) {
+                    e.preventDefault();
+                }
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
