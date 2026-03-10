@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>金果子传媒 2026 主播招募计划</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 动态背景 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(255, 0, 128, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(120, 0, 255, 0.1) 0%, transparent 70%);
+            animation: bgPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+            50% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+        }
+
+        /* 粒子效果 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* 文字特效 */
+        .gradient-text {
+            background: linear-gradient(135deg, #ff0080 0%, #7928ca 50%, #00d4ff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 0, 128, 0.5), 0 0 40px rgba(121, 40, 202, 0.3);
+        }
+
+        /* 玻璃拟态卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 0, 128, 0.5);
+            box-shadow: 0 20px 40px rgba(255, 0, 128, 0.2);
+        }
+
+        /* 按钮样式 */
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0080 0%, #7928ca 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.4);
+        }
+
+        /* 表格样式 */
+        .custom-table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .custom-table th {
+            background: rgba(255, 0, 128, 0.2);
+            border: 1px solid rgba(255, 0, 128, 0.3);
+        }
+
+        .custom-table td {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .custom-table tr:hover td {
+            background: rgba(255, 0, 128, 0.1);
+        }
+
+        /* 标签样式 */
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: rgba(255, 0, 128, 0.3);
+            border-color: #ff0080;
+            transform: scale(1.05);
+        }
+
+        /* 滚动动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 微信二维码区域 */
+        .wechat-section {
+            background: linear-gradient(135deg, rgba(0, 200, 0, 0.1) 0%, rgba(0, 150, 0, 0.05) 100%);
+            border: 2px solid rgba(0, 200, 0, 0.3);
+        }
+
+        /* 设备展示网格 */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .equipment-item {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+        }
+
+        .equipment-item:hover {
+            background: rgba(255, 0, 128, 0.1);
+            border-color: #ff0080;
+            transform: scale(1.05);
+        }
+
+        .equipment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 合作方式卡片 */
+        .coop-card {
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.1) 0%, rgba(121, 40, 202, 0.1) 100%);
+            border: 1px solid rgba(255, 0, 128, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coop-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .coop-card:hover::before {
+            animation: shine 0.5s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+        }
+
+        /* 头部装饰 */
+        .header-deco {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .header-deco::before {
+            content: '✦';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            font-size: 2rem;
+            color: rgba(255, 0, 128, 0.3);
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .header-deco::after {
+            content: '✦';
+            position: absolute;
+            top: 20%;
+            right: 15%;
+            font-size: 1.5rem;
+            color: rgba(0, 255, 255, 0.3);
+            animation: twinkle 3s ease-in-out infinite 1s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff0080, #7928ca, #00d4ff);
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+
+        /* 微信提示 */
+        .wechat-tip {
+            background: rgba(0, 200, 0, 0.15);
+            border: 1px solid rgba(0, 200, 0, 0.3);
+            color: #00ff88;
+        }
+
+        /* 响应式优化 */
+        @media (max-width: 640px) {
+            .equipment-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 进度条 -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- 背景 -->
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- 第一屏：Hero -->
+    <section class="min-h-screen flex items-center justify-center relative px-4 py-20">
+        <div class="header-deco"></div>
+        <div class="text-center max-w-4xl mx-auto relative z-10">
+            <div class="reveal">
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6 tag text-pink-300 border-pink-500/30">
+                    2026 主播招募计划 · 全国可接 · 提供设备/房补
+                </span>
+            </div>
+            
+            <h1 class="reveal text-5xl md:text-7xl font-black mb-6 leading-tight glow-text">
+                金果子传媒<br>
+                <span class="gradient-text">让才华发光</span>
+            </h1>
+            
+            <p class="reveal text-lg md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                不只是公会，更是你的<span class="text-pink-400 font-bold">个人IP孵化器</span><br>
+                全国5城分部 · 百万流水头部账号操盘经验 · 专业团队多对一扶持
+            </p>
+
+            <div class="reveal flex flex-wrap justify-center gap-4 mb-12">
+                <div class="glass-card px-6 py-3 rounded-full">
+                    <span class="text-2xl font-bold gradient-text">百万</span>
+                    <span class="text-sm text-gray-400 ml-2">流水账号</span>
+                </div>
+                <div class="glass-card px-6 py-3 rounded-full">
+                    <span class="text-2xl font-bold gradient-text">全国</span>
+                    <span class="text-sm text-gray-400 ml-2">可接线上</span>
+                </div>
+                <div class="glass-card px-6 py-3 rounded-full">
+                    <span class="text-2xl font-bold gradient-text">0基础</span>
+                    <span class="text-sm text-gray-400 ml-2">全程孵化</span>
+                </div>
+                <div class="glass-card px-6 py-3 rounded-full">
+                    <span class="text-2xl font-bold gradient-text">设备</span>
+                    <span class="text-sm text-gray-400 ml-2">房补全包</span>
+                </div>
+            </div>
+            
+            <div class="reveal flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('cooperation')" class="btn-primary px-10 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-2">
+                    查看合作方式
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </button>
+                <button onclick="scrollToSection('contact')" class="px-10 py-4 rounded-full font-bold text-lg border-2 border-pink-500/50 hover:bg-pink-500/10 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.032zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+                    </svg>
+                    立即咨询
+                </button>
+            </div>
+
+            <div class="reveal mt-12 wechat-tip rounded-2xl p-4 max-w-lg mx-auto">
+                <p class="text-sm font-medium flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.032zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+                    </svg>
+                    具体合作细节添加微信沟通：VX: ltj8426
+                </p>
+            </div>
+
+            <div class="reveal mt-8 animate-bounce">
+                <svg class="w-6 h-6 mx-auto text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二屏：线上线下对比 -->
+    <section class="py-20 px-4" id="cooperation">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    灵活合作<span class="gradient-text">随心选择</span>
+                </h2>
+                <p class="text-gray-400 text-lg">全国可接 · 提供设备 · 提供房补 · 具体添加微信沟通</p>
+            </div>
+
+            <!-- 待遇对比表格 -->
+            <div class="glass-card rounded-3xl p-6 md:p-8 mb-12 reveal overflow-x-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center gradient-text">合作待遇一览</h3>
+                <table class="w-full custom-table rounded-2xl overflow-hidden text-sm md:text-base">
+                    <thead>
+                        <tr>
+                            <th class="p-4 text-left font-bold">项目</th>
+                            <th class="p-4 text-center font-bold text-cyan-300">线上合作</th>
+                            <th class="p-4 text-center font-bold text-pink-300">线下合作（长沙）</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300">
+                        <tr>
+                            <td class="p-4 font-medium">保底薪资</td>
+                            <td class="p-4 text-center">3K-12K + 房补</td>
+                            <td class="p-4 text-center text-pink-400 font-bold">3K-12K + 公寓/房补</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium">住宿</td>
+                            <td class="p-4 text-center">提供房补</td>
+                            <td class="p-4 text-center text-pink-400 font-bold">提供精装公寓或房补</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium">直播设备</td>
+                            <td class="p-4 text-center">全套设备邮寄到家</td>
+                            <td class="p-4 text-center text-pink-400 font-bold">专业直播间配置</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium">场地支持</td>
+                            <td class="p-4 text-center">远程指导</td>
+                            <td class="p-4 text-center text-pink-400 font-bold">专业摄影棚/舞蹈室/化妆间</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium">运营支持</td>
+                            <td class="p-4 text-center" colspan="2">多对一专业团队 · 全程陪跑 · 添加微信详询</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium">适合人群</td>
+                            <td class="p-4 text-center">全国主播 · 在家直播</td>
+                            <td class="p-4 text-center text-pink-400 font-bold">长沙本地 · 全职深度孵化</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-500 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        所有合作方式均全国可接，设备/房补详情添加微信沟通：VX: ltj8426
+                    </p>
+                </div>
+            </div>
+
+            <!-- 设备展示 -->
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <div class="glass-card rounded-3xl p-6 reveal">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="text-2xl">📦</span>
+                        线上设备支持（邮寄到家）
+                    </h3>
+                    <div class="equipment-grid">
+                        <div class="equipment-item">
+                            <span class="equipment-icon">📱</span>
+                            <span class="text-sm font-medium">手机</span>
+                            <span class="text-xs text-gray-500 mt-1">直播专用</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">📷</span>
+                            <span class="text-sm font-medium">4K摄像头</span>
+                            <span class="text-xs text-gray-500 mt-1">高清画质</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">🎙️</span>
+                            <span class="text-sm font-medium">专业声卡</span>
+                            <span class="text-xs text-gray-500 mt-1">音质优化</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">💡</span>
+                            <span class="text-sm font-medium">补光灯组</span>
+                            <span class="text-xs text-gray-500 mt-1">三色调光</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">🎧</span>
+                            <span class="text-sm font-medium">监听耳机</span>
+                            <span class="text-xs text-gray-500 mt-1">实时监听</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">🎵</span>
+                            <span class="text-sm font-medium">麦克风</span>
+                            <span class="text-xs text-gray-500 mt-1">降噪收音</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-green-500/10 border border-green-500/20">
+                        <p class="text-sm text-green-400 text-center flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                            全套设备免押金邮寄 · 具体清单添加微信沟通
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 reveal">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="text-2xl">🏢</span>
+                        线下场地配置（长沙）
+                    </h3>
+                    <div class="equipment-grid">
+                        <div class="equipment-item">
+                            <span class="equipment-icon">🏠</span>
+                            <span class="text-sm font-medium">精装公寓</span>
+                            <span class="text-xs text-gray-500 mt-1">拎包入住</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">🎬</span>
+                            <span class="text-sm font-medium">专业影棚</span>
+                            <span class="text-xs text-gray-500 mt-1">多机位拍摄</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">🎭</span>
+                            <span class="text-sm font-medium">舞蹈室</span>
+                            <span class="text-xs text-gray-500 mt-1">全身镜+音响</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">💄</span>
+                            <span class="text-sm font-medium">化妆间</span>
+                            <span class="text-xs text-gray-500 mt-1">专业灯光</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">🎤</span>
+                            <span class="text-sm font-medium">录音室</span>
+                            <span class="text-xs text-gray-500 mt-1">隔音处理</span>
+                        </div>
+                        <div class="equipment-item">
+                            <span class="equipment-icon">☕</span>
+                            <span class="text-sm font-medium">休息区</span>
+                            <span class="text-xs text-gray-500 mt-1">24h空调</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
+                        <p class="text-sm text-pink-400 text-center flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                            水电全免 · 24小时开放 · 详情添加微信沟通
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三屏：合作方式详解 -->
+    <section class="py-20 px-4 bg-gradient-to-b from-transparent via-pink-500/5 to-transparent">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    四种合作<span class="gradient-text">灵活选择</span>
+                </h2>
+                <p class="text-gray-400">全国可接 · 提供设备 · 提供房补 · 具体添加微信沟通</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- 卡片 1：全职高保底 -->
+                <div class="coop-card rounded-3xl p-8 reveal">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-xs bg-pink-500/20 text-pink-300 border border-pink-500/30">推荐</span>
+                            <h3 class="text-2xl font-bold mt-2">全职高保底</h3>
+                        </div>
+                        <span class="text-3xl font-black gradient-text">6K-12K</span>
+                    </div>
+                    <ul class="space-y-3 text-gray-300 mb-6">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            每月固定保底 6K-12K
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            提成比例 35%起
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            提供全套设备（手机/摄像头/声卡/灯光等）
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            提供房补或长沙精装公寓
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            每天直播 6 小时
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            全国可接，线上/线下均可
+                        </li>
+                    </ul>
+                    <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20 mb-4">
+                        <p class="text-sm text-pink-300 text-center">💡 具体保底档位添加微信沟通：VX: ltj8426</p>
+                    </div>
+                    <p class="text-sm text-gray-400">适合：想稳定收入、长期发展的主播</p>
+                </div>
+
+                <!-- 卡片 2：全职高提成 -->
+                <div class="coop-card rounded-3xl p-8 reveal">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-xs bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">高收益</span>
+                            <h3 class="text-2xl font-bold mt-2">全职高提成</h3>
+                        </div>
+                        <span class="text-3xl font-black gradient-text">45-50%</span>
+                    </div>
+                    <ul class="space-y-3 text-gray-300 mb-6">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            提成比例 45-50%（行业顶格）
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            提供保底 + 提供全套设备
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            可提供房补等其他福利
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            每天直播时间可自由分配
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            全国可接，线上/线下均可
+                        </li>
+                    </ul>
+                    <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 mb-4">
+                        <p class="text-sm text-cyan-300 text-center">💡 具体提成方案添加微信沟通：VX: ltj8426</p>
+                    </div>
+                    <p class="text-sm text-gray-400">适合：有信心、想拿更高收入的主播</p>
+                </div>
+
+                <!-- 卡片 3：兼职合作 -->
+                <div class="coop-card rounded-3xl p-8 reveal">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-xs bg-purple-500/20 text-purple-300 border border-purple-500/30">自由</span>
+                            <h3 class="text-2xl font-bold mt-2">兼职合作</h3>
+                        </div>
+                        <span class="text-3xl font-black gradient-text">3K-5K+</span>
+                    </div>
+                    <ul class="space-y-3 text-gray-300 mb-6">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            保底 3K-5K
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            提成比例 35-40%
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            每天直播 3-4 小时，时间自由安排
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            可提供设备/房补（具体沟通）
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            全国可接，线上为主
+                        </li>
+                    </ul>
+                    <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 mb-4">
+                        <p class="text-sm text-purple-300 text-center">💡 兼职时间灵活，具体添加微信沟通：VX: ltj8426</p>
+                    </div>
+                    <p class="text-sm text-gray-400">适合：学生、上班族兼职变现</p>
+                </div>
+
+                <!-- 卡片 4：定制合作 -->
+                <div class="coop-card rounded-3xl p-8 reveal">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-300 border border-green-500/30">专属</span>
+                            <h3 class="text-2xl font-bold mt-2">定制合作方案</h3>
+                        </div>
+                        <span class="text-3xl font-black gradient-text">面议</span>
+                    </div>
+                    <ul class="space-y-3 text-gray-300 mb-6">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            已有粉丝基础/特殊才艺者
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            个人IP孵化定制方案
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            团队入驻/工作室合作
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            保底+提成可协商定制
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            全国可接，线上/线下均可
+                        </li>
+                    </ul>
+                    <div class="p-3 rounded-xl bg-green-500/10 border border-green-500/20 mb-4">
+                        <p class="text-sm text-green-300 text-center">💡 特殊需求添加微信单独沟通：VX: ltj8426</p>
+                    </div>
+                    <p class="text-sm text-gray-400">适合：有经验主播、团队、特殊才艺者</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center reveal">
+                <div class="glass-card rounded-2xl p-6 max-w-2xl mx-auto border-yellow-500/30 bg-yellow-500/5">
+                    <p class="text-lg font-medium text-yellow-400 mb-2">🎁 新人福利</p>
+                    <p class="text-gray-300">所有合作方式均享受：7天试播期 + 专业运营1对1指导 + 账号定位策划</p>
+                    <p class="text-sm text-gray-500 mt-2">具体福利内容添加微信沟通：VX: ltj8426</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四屏：工作内容与要求 -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 工作内容 -->
+                <div class="reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">
+                        我们提供<span class="gradient-text">什么</span>
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-2xl p-6 flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center flex-shrink-0 text-2xl">
+                                ⏰
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">时间自由</h3>
+                                <p class="text-gray-400">不受地区限制，短期兼职或长期发展皆可，灵活安排直播时间</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0 text-2xl">
+                                🎬
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">短视频孵化</h3>
+                                <p class="text-gray-400">帮助打造人设定位，内容输出，专业剪辑，实现从0到1起号</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center flex-shrink-0 text-2xl">
+                                🚀
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">直播扶持</h3>
+                                <p class="text-gray-400">无需经验，专业孵化团队多对一指导，全程无忧陪跑</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center flex-shrink-0 text-2xl">
+                                💎
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">IP打造</h3>
+                                <p class="text-gray-400">不只是直播打赏，更注重长期发展，建立个人品牌</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 工作要求 -->
+                <div class="reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">
+                        我们期待<span class="gradient-text">这样的你</span>
+                    </h2>
+                    <div class="glass-card rounded-3xl p-8">
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center flex-shrink-0 text-pink-400 font-bold">1</div>
+                                <div>
+                                    <h4 class="font-bold mb-1">年龄形象</h4>
+                                    <p class="text-gray-400 text-sm">18-45岁，五官端正，形象气质佳，性别不限</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0 text-purple-400 font-bold">2</div>
+                                <div>
+                                    <h4 class="font-bold mb-1">才艺技能 <span class="text-xs font-normal text-gray-500">（至少一项）</span></h4>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="px-2 py-1 rounded text-xs bg-white/5">🎤 唱歌</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-white/5">💃 舞蹈</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-white/5">🎸 器乐</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-white/5">🎨 绘画</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-white/5">🎙️ 演讲</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-white/5">🎮 游戏</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-white/5">✨ 其他</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center flex-shrink-0 text-cyan-400 font-bold">3</div>
+                                <div>
+                                    <h4 class="font-bold mb-1">学习态度</h4>
+                                    <p class="text-gray-400 text-sm">肯钻研学习，有强烈赚钱欲望，愿意接受专业指导</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 text-green-400 font-bold">4</div>
+                                <div>
+                                    <h4 class="font-bold mb-1">优先录取 <span class="text-xs font-normal text-gray-500">（满足任一）</span></h4>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="px-2 py-1 rounded text-xs bg-green-500/10 text-green-400">音乐舞蹈专业</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-green-500/10 text-green-400">模特</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-green-500/10 text-green-400">空姐</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-green-500/10 text-green-400">瑜伽教练</span>
+                                        <span class="px-2 py-1 rounded text-xs bg-green-500/10 text-green-400">有主播经验</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 公司实力展示 -->
+                    <div class="mt-8 glass-card rounded-2xl p-6 border-pink-500/30 bg-pink-500/5">
+                        <h4 class="font-bold mb-3 flex items-center gap-2">
+                            <span class="text-xl">🏆</span>
+                            公司实力
+                        </h4>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            长沙金果子传媒，专业MCN机构。拥有<span class="text-pink-400 font-bold">百万流水</span>、<span class="text-pink-400 font-bold">百万粉丝</span>头部账号操盘经验。我们跟传统公会不一样，更注重长期发展，帮主播建立个人IP。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第五屏：联系方式 -->
+    <section class="py-20 px-4" id="contact">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="reveal mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    准备好<span class="gradient-text">发光</span>了吗？
+                </h2>
+                <p class="text-gray-400 text-lg">添加微信，获取专属合作方案</p>
+            </div>
+
+            <div class="reveal wechat-section rounded-3xl p-8 md:p-12 max-w-2xl mx-auto">
+                <div class="text-6xl mb-6">💬</div>
+                <h3 class="text-2xl font-bold mb-2">微信咨询</h3>
+                <p class="text-gray-400 mb-4">专业运营一对一解答 · 定制你的主播发展方案</p>
+                
+                <div class="bg-white/10 rounded-2xl p-6 mb-6">
+                    <div class="text-sm text-gray-400 mb-2">微信号</div>
+                    <div class="text-3xl md:text-4xl font-mono font-bold tracking-wider text-green-400">
+                        VX: ltj8426
+                    </div>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <p class="text-sm text-gray-300 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        合作方式详情咨询
+                    </p>
+                    <p class="text-sm text-gray-300 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        设备/房补具体标准
+                    </p>
+                    <p class="text-sm text-gray-300 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        个人定制化方案
+                    </p>
+                </div>
+
+                <button onclick="copyWechat()" class="btn-primary px-8 py-4 rounded-full font-bold text-lg w-full md:w-auto flex items-center justify-center gap-2 mx-auto">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    复制微信号
+                </button>
+
+                <p class="text-sm text-gray-500 mt-4">添加备注：招聘H5 · 全国可接 · 提供设备房补</p>
+            </div>
+
+            <div class="reveal mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto text-sm text-gray-500">
+                <div class="glass-card rounded-xl p-4">
+                    <div class="text-2xl mb-2">📍</div>
+                    <div>长沙总部</div>
+                </div>
+                <div class="glass-card rounded-xl p-4">
+                    <div class="text-2xl mb-2">🌐</div>
+                    <div>全国可接</div>
+                </div>
+                <div class="glass-card rounded-xl p-4">
+                    <div class="text-2xl mb-2">📦</div>
+                    <div>提供设备</div>
+                </div>
+                <div class="glass-card rounded-xl p-4">
+                    <div class="text-2xl mb-2">🏠</div>
+                    <div>提供房补</div>
+                </div>
+            </div>
+
+            <div class="reveal mt-16 text-sm text-gray-600">
+                <p>© 2026 长沙金果子传媒有限公司 版权所有</p>
+                <p class="mt-2">专注才艺主播孵化 · 让才华发光</p>
+                <p class="mt-1 text-xs">具体合作细节添加微信沟通：VX: ltj8426</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 复制成功提示 -->
+    <div id="toast" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-green-500 text-white px-6 py-3 rounded-full font-bold opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        已复制微信号！
+    </div>
+
+    <script>
+        // 生成粒子
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 进度条
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // 平滑滚动
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 复制微信号
+        function copyWechat() {
+            const wechat = 'ltj8426';
+            navigator.clipboard.writeText(wechat).then(() => {
+                const toast = document.getElementById('toast');
+                toast.style.opacity = '1';
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                }, 2000);
+            }).catch(() => {
+                // 降级方案
+                const input = document.createElement('input');
+                input.value = wechat;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                
+                const toast = document.getElementById('toast');
+                toast.style.opacity = '1';
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
